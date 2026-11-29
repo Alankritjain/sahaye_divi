@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --primary: #063C32;
+    --primary-light: #0B5D4D;
+    --bg: #F7FAF8;
+    --card: #FFFFFF;
+    --emergency: #E53935;
+    --success: #16845B;
+    --tint: #EAF3EF;
+    --text: #16332E;
+    --text-muted: #5B776F;
+    --border: #E3ECE8;
+  }
+  html {
+    @apply scroll-smooth;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm text-white transition-all;
+    background-color: var(--primary);
+  }
+  .btn-primary:hover {
+    background-color: var(--primary-light);
+  }
+  .btn-emergency {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-bold text-sm text-white transition-all;
+    background-color: var(--emergency);
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-sm border transition-all;
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  .btn-outline:hover {
+    background-color: var(--tint);
+  }
+  .card {
+    @apply bg-white rounded-2xl border p-6;
+    border-color: var(--border);
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg border text-sm outline-none transition-all;
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(6, 60, 50, 0.1);
+  }
+  .label {
+    @apply block text-sm font-medium mb-1;
+    color: var(--text);
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-green {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    background-color: var(--tint);
+    color: var(--success);
+  }
+  .badge-red {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-red-600;
+  }
+  .badge-yellow {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-50 text-yellow-700;
+  }
+  .nav-link {
+    @apply text-sm font-medium transition-colors;
+    color: var(--text-muted);
+  }
+  .nav-link:hover {
+    color: var(--primary);
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all;
+    color: var(--text-muted);
+  }
+  .sidebar-link:hover {
+    background-color: var(--tint);
+    color: var(--primary);
+  }
+  .sidebar-link.active {
+    background-color: var(--tint);
+    color: var(--primary);
+    @apply font-semibold;
+  }
+}
+
+/* SOS ring animation */
+.sos-ring::before,
+.sos-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: rgba(229, 57, 53, 0.2);
+  animation: sos-ring 2s ease-out infinite;
+}
+.sos-ring::after {
+  animation-delay: 1s;
+}
+@keyframes sos-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

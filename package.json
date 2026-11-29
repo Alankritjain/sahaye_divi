@@ -1,0 +1,25 @@
+{
+  "name": "sahaye-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAHAYE Emergency Healthcare Navigation and Coordination Platform",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev": "concurrently -k -n GW,ID,PT,HP,DR,AM,EM,BB,NF,FE -c cyan,green,blue,magenta,yellow,red,white,gray,brightCyan,brightGreen \"npm --prefix backend run start:gateway:dev\" \"npm --prefix backend run start:identity:dev\" \"npm --prefix backend run start:patient:dev\" \"npm --prefix backend run start:hospital:dev\" \"npm --prefix backend run start:doctor:dev\" \"npm --prefix backend run start:ambulance:dev\" \"npm --prefix backend run start:emergency:dev\" \"npm --prefix backend run start:blood-bank:dev\" \"npm --prefix backend run start:notification:dev\" \"npm --prefix frontend run dev\"",
+    "dev:backend": "npm --prefix backend run dev:all",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "seed": "npm --prefix backend run seed",
+    "dev:db": "npm --prefix backend run dev:db",
+    "bootstrap:admin": "npm --prefix backend run bootstrap:admin",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "test:e2e": "npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

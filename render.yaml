@@ -1,0 +1,94 @@
+# Preparation only. Do not create paid services until deployment is explicitly approved.
+# Create the sahaye-runtime environment group described in DEPLOYMENT.md first.
+services:
+  - type: web
+    name: sahaye-gateway
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: api-gateway
+  - type: pserv
+    name: sahaye-identity
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: identity-service
+  - type: pserv
+    name: sahaye-patient
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: patient-service
+  - type: pserv
+    name: sahaye-hospital
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: hospital-service
+  - type: pserv
+    name: sahaye-doctor
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: doctor-service
+  - type: pserv
+    name: sahaye-ambulance
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: ambulance-service
+  - type: pserv
+    name: sahaye-emergency
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: emergency-service
+  - type: pserv
+    name: sahaye-blood-bank
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: blood-bank-service
+  - type: pserv
+    name: sahaye-notification
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeployTrigger: off
+    envVars:
+      - fromGroup: sahaye-runtime
+      - key: SERVICE_NAME
+        value: notification-service
